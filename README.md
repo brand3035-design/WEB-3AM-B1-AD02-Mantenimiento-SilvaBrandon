@@ -12,15 +12,18 @@ solicitudes de mantenimiento se guardan en **SQL Server** mediante **ADO.NET**, 
 ## Tecnologías
 
 - ASP.NET Core MVC (.NET 10) – C#
-- SQL Server Express + ADO.NET (`Microsoft.Data.SqlClient`)
+- SQL Server 2022 + ADO.NET (`Microsoft.Data.SqlClient`)
 - HTML, CSS, Bootstrap 5, Bootstrap Icons, JavaScript
 - Validación con DataAnnotations + jQuery Validation (cliente) y reglas en la capa de negocio (servidor)
 
 ## Estructura del proyecto (tres capas)
 
 ```
-WEB-3AM-AD02-Mantenimiento-SilvaBrandon/
+WEB-3AM-B1-AD02-Mantenimiento-SilvaBrandon/
 ├── AutoControl360.slnx
+├── README.md
+├── REGISTRO_IA.md
+├── Registro_Prompts_y_Fuentes_AD02_SilvaBrandon.docx
 └── AutoControl360/
     ├── Controllers/                  ← PRESENTACIÓN
     │   ├── HomeController.cs           (inicio con resumen y catálogos)
@@ -62,28 +65,30 @@ Restricciones: `CHECK` de kilometraje ≥ 0, año entre 1950 y 2100 y estado den
 
 ### Requisitos
 - Visual Studio 2022/2026 con la carga de trabajo **ASP.NET y desarrollo web** (.NET 10 SDK)
-- SQL Server Express y SQL Server Management Studio (SSMS)
+- SQL Server (probado en SQL Server 2022, instancia `localhost\SQL2022`) y SQL Server Management Studio (SSMS)
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/brand3035-design/WEB-3AM-AD02-Mantenimiento-SilvaBrandon.git
+git clone https://github.com/brand3035-design/WEB-3AM-B1-AD02-Mantenimiento-SilvaBrandon.git
 ```
 
 ### 2. Crear la base de datos
-1. Abrir **SSMS** y conectarse a la instancia (por ejemplo `localhost\SQLEXPRESS`) con Autenticación de Windows.
+1. Abrir **SSMS** y conectarse a la instancia (por ejemplo `localhost\SQL2022`) con Autenticación de Windows.
 2. Abrir el archivo `AutoControl360/Database/AutoControl360DB.sql`.
 3. Ejecutarlo completo (**F5**). Se crea la base `AutoControl360DB` con sus tablas y datos iniciales.
 
 ### 3. Configurar la cadena de conexión
-En `AutoControl360/appsettings.json` cambiar el nombre del servidor si su instancia es distinta:
+En `AutoControl360/appsettings.json` cambiar el nombre del servidor si su instancia es distinta
+(por ejemplo `localhost\\SQLEXPRESS`):
 
 ```json
 "ConnectionStrings": {
-  "ConexionSQL": "Server=localhost\\SQLEXPRESS;Database=AutoControl360DB;Trusted_Connection=True;TrustServerCertificate=True;"
+  "ConexionSQL": "Server=localhost\\SQL2022;Database=AutoControl360DB;Trusted_Connection=True;TrustServerCertificate=True;"
 }
 ```
 
 > Se usa Autenticación de Windows, por eso no hay usuario ni contraseña en el repositorio.
+> En JSON la barra invertida se escribe doble: `localhost\\SQL2022`.
 
 ### 4. Ejecutar
 1. Abrir `AutoControl360.slnx` en Visual Studio.
@@ -104,7 +109,7 @@ dotnet run
 - **Listar** mostrando la **placa** y el **nombre del tipo** (INNER JOIN), no solo los IDs. Filtro por texto y estado con JavaScript.
 - **Editar**: recupera el registro por su ID y deja seleccionados los valores actuales en los combobox.
 - **Cambiar estado** directamente desde el listado.
-- **Eliminar** con página de confirmación + `confirm()` de JavaScript.
+- **Eliminar** con página de confirmación (GET) y eliminación por POST con token antifalsificación.
 - **Combobox cargados desde la BD**: Vehículo (muestra placa, guarda `IdVehiculo`) y Tipo de mantenimiento (muestra nombre, guarda `IdTipoMantenimiento`). El estado se maneja con radio buttons.
 - Mensajes de **éxito / error** con alertas de Bootstrap.
 
@@ -138,4 +143,5 @@ Si hay errores de validación, los catálogos se vuelven a cargar desde la BD pa
 
 ## Uso de IA y recursos externos
 
-Ver [`REGISTRO_IA.md`](REGISTRO_IA.md).
+- [`Registro_Prompts_y_Fuentes_AD02_SilvaBrandon.docx`](Registro_Prompts_y_Fuentes_AD02_SilvaBrandon.docx) – registro de prompts, respuestas aprovechadas y fuentes verificadas.
+- [`REGISTRO_IA.md`](REGISTRO_IA.md) – resumen del uso de IA y verificación.
