@@ -1,0 +1,80 @@
+/* ===== AutoControl 360 - Estilos (adaptados del AD01) ===== */
+:root {
+    --azul-oscuro: #14213d;
+    --azul-medio: #1f3a68;
+    --naranja: #fca311;
+    --naranja-oscuro: #e08e00;
+    --gris-claro: #f4f6f9;
+}
+
+html { position: relative; min-height: 100%; font-size: 15px; }
+body { background-color: var(--gris-claro); margin-bottom: 70px; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+/* Barra de navegación */
+.barra-principal { background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-medio)); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.barra-principal .nav-link { color: rgba(255,255,255,.85); }
+.barra-principal .nav-link:hover { color: var(--naranja); }
+.text-naranja { color: var(--naranja) !important; }
+
+/* Botones */
+.btn-naranja { background-color: var(--naranja); color: var(--azul-oscuro); font-weight: 600; border: none; }
+.btn-naranja:hover, .btn-naranja:focus { background-color: var(--naranja-oscuro); color: #fff; }
+
+/* Portada de inicio */
+.portada {
+    background: linear-gradient(120deg, rgba(20,33,61,.95), rgba(31,58,104,.85));
+    color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+
+/* Tarjetas de resumen */
+.tarjeta-resumen {
+    background: #fff;
+    border-radius: .75rem;
+    padding: 1.2rem;
+    text-align: center;
+    border-top: 4px solid var(--azul-medio);
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    display: flex; flex-direction: column; align-items: center;
+    transition: transform .2s;
+}
+.tarjeta-resumen:hover { transform: translateY(-3px); }
+.tarjeta-resumen i { font-size: 1.8rem; color: var(--azul-medio); }
+.tarjeta-resumen .numero { font-size: 2rem; font-weight: 700; color: var(--azul-oscuro); }
+.tarjeta-resumen .texto { color: #6c757d; text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; }
+.borde-warning { border-top-color: #ffc107; }
+.borde-info { border-top-color: #0dcaf0; }
+.borde-success { border-top-color: #198754; }
+
+/* Títulos y formularios */
+.titulo-seccion { color: var(--azul-oscuro); font-weight: 700; }
+.titulo-seccion i { color: var(--naranja); }
+.encabezado-form { background-color: var(--azul-oscuro); color: #fff; }
+.form-control:focus, .form-select:focus { border-color: var(--naranja); box-shadow: 0 0 0 .2rem rgba(252,163,17,.25); }
+.input-validation-error { border-color: #dc3545 !important; }
+
+/* Placa estilo Ecuador */
+.placa {
+    display: inline-block;
+    background: #fff;
+    border: 2px solid var(--azul-oscuro);
+    border-radius: 4px;
+    padding: 0 .4rem;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    letter-spacing: .05em;
+    color: var(--azul-oscuro);
+}
+
+/* Tabla */
+.observaciones { max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-resaltada { background-color: rgba(252,163,17,.12); }
+.badge.dropdown-toggle { cursor: pointer; font-size: .8rem; }
+
+/* Pie de página */
+.pie-pagina {
+    position: absolute; bottom: 0; width: 100%;
+    line-height: 50px; background-color: var(--azul-oscuro);
+    color: rgba(255,255,255,.7); font-size: .85rem;
+}

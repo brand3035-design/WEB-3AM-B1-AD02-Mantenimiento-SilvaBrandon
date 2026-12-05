@@ -1,0 +1,72 @@
+@model MantenimientoFormViewModel
+
+@* Formulario compartido por Crear y Editar *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="IdVehiculo" class="form-label"></label>
+        @* Combobox cargado desde la BD: muestra la placa y guarda IdVehiculo *@
+        <select asp-for="IdVehiculo" asp-items="Model.Vehiculos" class="form-select">
+            <option value="">-- Seleccione un vehículo --</option>
+        </select>
+        <span asp-validation-for="IdVehiculo" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="IdTipoMantenimiento" class="form-label"></label>
+        @* Combobox cargado desde la BD: muestra el nombre y guarda IdTipoMantenimiento *@
+        <select asp-for="IdTipoMantenimiento" asp-items="Model.TiposMantenimiento" class="form-select">
+            <option value="">-- Seleccione el tipo de servicio --</option>
+        </select>
+        <span asp-validation-for="IdTipoMantenimiento" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Fecha" class="form-label"></label>
+        <input asp-for="Fecha" type="date" class="form-control" />
+        <span asp-validation-for="Fecha" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Hora" class="form-label"></label>
+        <input asp-for="Hora" type="time" class="form-control" />
+        <div class="form-text">Horario del taller: 07:00 a 19:00.</div>
+        <span asp-validation-for="Hora" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Kilometraje" class="form-label"></label>
+        <div class="input-group">
+            <input asp-for="Kilometraje" type="number" min="0" step="1" class="form-control" />
+            <span class="input-group-text">km</span>
+        </div>
+        <span asp-validation-for="Kilometraje" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label d-block">Estado</label>
+        @* Estado con radio buttons (valores definidos en EstadosMantenimiento) *@
+        @foreach (var estado in EstadosMantenimiento.Lista)
+        {
+            string idRadio = "estado_" + estado.Replace(" ", "");
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="Estado" value="@estado" id="@idRadio" />
+                <label class="form-check-label" for="@idRadio">@estado</label>
+            </div>
+        }
+        <div><span asp-validation-for="Estado" class="text-danger small"></span></div>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Observaciones" class="form-label"></label>
+        <textarea asp-for="Observaciones" class="form-control" rows="3" maxlength="500"
+                  placeholder="Detalle del problema o trabajo a realizar (opcional)"></textarea>
+        <div class="d-flex justify-content-between">
+            <span asp-validation-for="Observaciones" class="text-danger small"></span>
+            <small class="text-muted"><span id="contadorObs">0</span>/500</small>
+        </div>
+    </div>
+</div>

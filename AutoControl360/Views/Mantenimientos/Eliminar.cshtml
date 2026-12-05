@@ -1,0 +1,37 @@
+@model Mantenimiento
+@{
+    ViewData["Title"] = "Eliminar mantenimiento";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-exclamation-octagon"></i> Confirmar eliminación</h4>
+            </div>
+            <div class="card-body">
+                <p class="fs-5">¿Está seguro de eliminar este mantenimiento? Esta acción no se puede deshacer.</p>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Placa</dt>
+                    <dd class="col-sm-8"><span class="placa">@Model.Placa</span> @Model.Vehiculo</dd>
+                    <dt class="col-sm-4">Tipo de servicio</dt>
+                    <dd class="col-sm-8">@Model.TipoMantenimiento</dd>
+                    <dt class="col-sm-4">Fecha y hora</dt>
+                    <dd class="col-sm-8">@Model.Fecha.ToString("dd/MM/yyyy") - @Model.Hora.ToString(@"hh\:mm")</dd>
+                    <dt class="col-sm-4">Kilometraje</dt>
+                    <dd class="col-sm-8">@Model.Kilometraje.ToString("N0") km</dd>
+                    <dt class="col-sm-4">Estado</dt>
+                    <dd class="col-sm-8"><span class="badge @EstadosMantenimiento.ClaseBadge(Model.Estado)">@Model.Estado</span></dd>
+                    <dt class="col-sm-4">Observaciones</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Observaciones) ? "—" : Model.Observaciones)</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white">
+                <form asp-action="Eliminar" asp-route-id="@Model.Id" method="post" id="formEliminar" class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">No, volver al listado</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

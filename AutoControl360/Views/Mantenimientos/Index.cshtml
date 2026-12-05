@@ -1,0 +1,104 @@
+@model List<Mantenimiento>
+@{
+    ViewData["Title"] = "Mantenimientos";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2 class="titulo-seccion mb-0"><i class="bi bi-tools"></i> Solicitudes de mantenimiento</h2>
+    <a class="btn btn-naranja" asp-action="Crear"><i class="bi bi-plus-circle"></i> Nueva solicitud</a>
+</div>
+
+@* Filtros visuales con JavaScript (no modifican la base de datos) *@
+<div class="row g-2 mb-3">
+    <div class="col-md-8">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar por placa, vehículo, servicio u observaciones..." />
+        </div>
+    </div>
+    <div class="col-md-4">
+        <select id="cmbFiltroEstado" class="form-select">
+            <option value="">Todos los estados</option>
+            @foreach (var estado in EstadosMantenimiento.Lista)
+            {
+                <option value="@estado">@estado</option>
+            }
+        </select>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="tablaMantenimientos">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Placa</th>
+                    <th>Tipo de servicio</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th class="text-end">Kilometraje</th>
+                    <th>Estado</th>
+                    <th>Observaciones</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">No hay mantenimientos registrados.</td>
+                    </tr>
+                }
+                @foreach (var m in Model)
+                {
+                    <tr class="fila-mantenimiento" data-estado="@m.Estado">
+                        <td>@m.Id</td>
+                        <td>
+                            <span class="placa">@m.Placa</span>
+                            <div class="small text-muted">@m.Vehiculo</div>
+                        </td>
+                        <td>@m.TipoMantenimiento</td>
+                        <td>@m.Fecha.ToString("dd/MM/yyyy")</td>
+                        <td>@m.Hora.ToString(@"hh\:mm")</td>
+                        <td class="text-end">@m.Kilometraje.ToString("N0") km</td>
+                        <td>
+                            @* Cambiar estado directamente desde el listado *@
+                            <div class="dropdown">
+                                <button class="badge border-0 dropdown-toggle @EstadosMantenimiento.ClaseBadge(m.Estado)"
+                                        type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Cambiar estado">
+                                    @m.Estado
+                                </button>
+                                <form asp-action="CambiarEstado" method="post" class="dropdown-menu p-1">
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <h6 class="dropdown-header">Cambiar estado</h6>
+                                    @foreach (var estado in EstadosMantenimiento.Lista)
+                                    {
+                                        <button type="submit" name="estado" value="@estado"
+                                                class="dropdown-item @(estado == m.Estado ? "active" : "")"
+                                                disabled="@(estado == m.Estado)">
+                                            @estado
+                                        </button>
+                                    }
+                                </form>
+                            </div>
+                        </td>
+                        <td class="observaciones">@(string.IsNullOrWhiteSpace(m.Observaciones) ? "—" : m.Observaciones)</td>
+                        <td class="text-center text-nowrap">
+                            <a asp-action="Editar" asp-route-id="@m.Id" class="btn btn-sm btn-outline-primary" title="Editar">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-action="Eliminar" asp-route-id="@m.Id" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                <tr id="filaSinResultados" class="d-none">
+                    <td colspan="9" class="text-center text-muted py-4">No hay resultados para el filtro aplicado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="text-muted small mt-2">Total registrados: <strong>@Model.Count</strong> · Mostrando: <strong id="lblMostrando">@Model.Count</strong></p>

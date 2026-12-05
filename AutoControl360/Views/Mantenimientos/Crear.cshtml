@@ -1,0 +1,27 @@
+@model MantenimientoFormViewModel
+@{
+    ViewData["Title"] = "Nueva solicitud";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm">
+            <div class="card-header encabezado-form">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Registrar solicitud de mantenimiento</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Crear" method="post" novalidate>
+                    <partial name="_Formulario" model="Model" />
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-naranja"><i class="bi bi-save"></i> Guardar</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Volver al listado</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
